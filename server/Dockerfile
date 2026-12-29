@@ -4,5 +4,5 @@ COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
-COPY server.py .
+COPY . .
 CMD uvicorn server:app --host 0.0.0.0 --port ${PORT:-8000}
