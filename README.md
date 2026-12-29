@@ -1,26 +1,19 @@
 # VidWave
 
-## 1) السيرفر (على الكمبيوتر)
-المطلوب: Python 3.10+ و ffmpeg، ولروابط يوتيوب ثبّت أيضاً Deno.
+## 1) GitHub
+ارفع محتويات هذا المجلد إلى المستودع. تأكد من وجود .github/workflows/build.yml (أنشئه يدوياً إن لم يُرفع).
 
-    cd server
-    pip install -r requirements.txt
-    uvicorn server:app --host 0.0.0.0 --port 8000
+## 2) Railway
+- New Project ← Deploy from GitHub repo
+- Settings ← Root Directory: server
+- Variables: API_KEY = كلمة سر طويلة (حروف وأرقام إنجليزية)
+- Settings ← Networking ← Generate Domain
 
-## 2) التطبيق (Flutter 3.27 أو أحدث)
-داخل مجلد vidwave:
-
-    flutter create --platforms=android --org com.example --project-name vidwave .
-    flutter pub get
-    flutter run
-
-ملف APK:  flutter build apk --release
-
-## 3) الربط
-الهاتف والكمبيوتر على نفس الواي فاي. اعرف IP الكمبيوتر (ipconfig أو ifconfig)
-واكتبه أسفل التطبيق، مثل: http://192.168.1.5:8000
+## 3) التطبيق
+نزّل APK من تبويب Actions، واكتب في خانة السيرفر:
+https://YOUR-DOMAIN.up.railway.app/API_KEY
 
 ## ملاحظات
-- لا تفتح السيرفر على الإنترنت العام، فليس فيه حماية.
+- لا تنشر المفتاح API_KEY.
 - حمّل فقط ما تملكه أو لديك إذن بتحميله.
 - إذا توقف موقع: pip install -U "yt-dlp[default]"

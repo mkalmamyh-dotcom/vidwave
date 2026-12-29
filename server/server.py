@@ -1,11 +1,12 @@
-import shutil, tempfile
+import os, shutil, tempfile
 from pathlib import Path
 import yt_dlp
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from starlette.background import BackgroundTask
 
-app = FastAPI()
+KEY = os.environ["API_KEY"]
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 def run(url, download=False, **opts):
     if not url.startswith(("http://", "https://")):
@@ -16,12 +17,12 @@ def run(url, download=False, **opts):
     except yt_dlp.utils.DownloadError as e:
         raise HTTPException(422, str(e))
 
-@app.get("/info")
+@app.get(f"/{KEY}/info")
 def info(url: str):
     i = run(url)
     return {"title": i.get("title"), "thumbnail": i.get("thumbnail")}
 
-@app.get("/download")
+@app.get(f"/{KEY}/download")
 def download(url: str, q: int = 720):
     tmp = tempfile.mkdtemp()
     try:
